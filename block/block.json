@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "deltabreen/file-request",
+	"title": "Share file request",
+	"category": "embed",
+	"icon": "upload",
+	"description": "A Share file request: visitors send you files or answers, encrypted in their browser.",
+	"keywords": [ "upload", "file", "encrypted", "secure", "form" ],
+	"textdomain": "deltabreen-file-requests",
+	"attributes": {
+		"link": { "type": "string", "default": "" },
+		"theme": { "type": "string", "enum": [ "light", "dark", "auto" ], "default": "light" },
+		"height": { "type": "number", "default": 640 },
+		"load": { "type": "string", "enum": [ "visible", "click" ], "default": "visible" },
+		"redirect": { "type": "string", "default": "" }
+	},
+	"example": {},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "deltabreen-share-editor"
+}

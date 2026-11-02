@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "deltabreen/deliveries",
+	"title": "Share documents for a client",
+	"category": "widgets",
+	"icon": "media-document",
+	"description": "Clients signed in to this site see the files you sent them through Share by DeltaBreen, and open each after confirming their email.",
+	"keywords": [ "documents", "files", "client", "portal", "download" ],
+	"textdomain": "deltabreen-file-requests",
+	"example": {},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "deltabreen-share-editor"
+}

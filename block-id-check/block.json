@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "deltabreen/id-check",
+	"title": "Share ID check",
+	"category": "widgets",
+	"icon": "id-alt",
+	"description": "Clients signed in to this site start an ID check through Share by DeltaBreen and see where it stands. What the check covers is chosen in Share.",
+	"keywords": [ "identity", "verification", "kyc", "client", "portal" ],
+	"textdomain": "deltabreen-file-requests",
+	"example": {},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "deltabreen-share-editor"
+}

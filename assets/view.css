@@ -1,0 +1,14 @@
+/* The file request's frame on a page, and the ways in when it cannot show. */
+.deltabreen-share-frame { display: block; width: 100%; border: 0; }
+
+/* A frame has no width of its own (browsers draw it 300 px wide), so a container that centres its items (a Group's Stack or Row, Kadence, GenerateBlocks) would shrink a block or shortcode to that: each takes the full width at no weight, so a site's own width wins; a block aligned full stretches by its margins instead. */
+:where(.deltabreen-share:not(.alignfull)) { width: 100%; box-sizing: border-box; }
+
+/* Elementor shrinks the widget holding one (its Shortcode, Text or HTML widget) the same way, unless a width is chosen under Advanced. */
+.e-con > .elementor-widget:has(.deltabreen-share):not([class*="elementor-widget__width-"]),
+.e-con > .e-con-inner > .elementor-widget:has(.deltabreen-share):not([class*="elementor-widget__width-"]) { width: 100%; }
+.deltabreen-share-frame[hidden] { display: none; }
+.deltabreen-share-start { display: flex; flex-wrap: wrap; gap: 0.5em 1em; align-items: center; }
+.deltabreen-share-from { font-size: 0.9em; opacity: 0.8; }
+.deltabreen-share-fallback { font-size: 0.9em; }
+.deltabreen-share-details { font-size: 0.9em; opacity: 0.8; }

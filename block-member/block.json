@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "deltabreen/member-request",
+	"title": "Share client's file request",
+	"category": "embed",
+	"icon": "id",
+	"description": "Each client signed in to this site gets their own place on a Share file request, with no code to type. What they send is encrypted in their browser.",
+	"keywords": [ "upload", "client", "portal", "encrypted", "documents" ],
+	"textdomain": "deltabreen-file-requests",
+	"attributes": {
+		"requestId": { "type": "string", "default": "" },
+		"theme": { "type": "string", "enum": [ "light", "dark", "auto" ], "default": "light" },
+		"height": { "type": "number", "default": 640 },
+		"redirect": { "type": "string", "default": "" }
+	},
+	"example": {},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "deltabreen-share-editor"
+}
