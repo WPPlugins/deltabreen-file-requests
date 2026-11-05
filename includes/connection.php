@@ -50,6 +50,7 @@ function deltabreen_share_connection() {
  * @return array{status: int, body: array<string, mixed>}|WP_Error
  */
 function deltabreen_share_decode( $response ) {
+	deltabreen_share_note_response( $response );
 	if ( is_wp_error( $response ) ) {
 		return new WP_Error( 'deltabreen_share_unreachable', __( 'Share could not be reached. Try again in a moment.', 'deltabreen-file-requests' ) );
 	}
@@ -114,6 +115,7 @@ function deltabreen_share_connect( $code ) {
 	if ( ! wp_next_scheduled( 'deltabreen_share_refresh' ) ) {
 		wp_schedule_event( time() + DAY_IN_SECONDS, 'daily', 'deltabreen_share_refresh' );
 	}
+	deltabreen_share_problems_schedule();
 	return true;
 }
 
@@ -135,6 +137,7 @@ function deltabreen_share_disconnect() {
 	delete_option( DELTABREEN_SHARE_LOCK );
 	delete_transient( DELTABREEN_SHARE_SUMMARY );
 	wp_clear_scheduled_hook( 'deltabreen_share_refresh' );
+	deltabreen_share_problems_forget();
 	// Members' codes stop working in Share with the connection, so none is kept here either.
 	delete_metadata( 'user', 0, deltabreen_share_member_meta_key(), '', true );
 }

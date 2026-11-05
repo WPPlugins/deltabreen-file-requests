@@ -3,7 +3,7 @@
  * Plugin Name:       DeltaBreen File Requests
  * Plugin URI:        https://share.deltabreen.eu/docs/website
  * Description:       Put a Share file request on your site. Visitors send you files and answers encrypted in their browser, so this site never sees them.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            DeltaBreen Limited
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DELTABREEN_SHARE_VERSION', '1.0.0' );
+define( 'DELTABREEN_SHARE_VERSION', '1.1.0' );
 define( 'DELTABREEN_SHARE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DELTABREEN_SHARE_URL', plugin_dir_url( __FILE__ ) );
 
@@ -25,6 +25,7 @@ require_once DELTABREEN_SHARE_DIR . 'includes/link.php';
 require_once DELTABREEN_SHARE_DIR . 'includes/site.php';
 require_once DELTABREEN_SHARE_DIR . 'includes/render.php';
 require_once DELTABREEN_SHARE_DIR . 'includes/connection.php';
+require_once DELTABREEN_SHARE_DIR . 'includes/problems.php';
 require_once DELTABREEN_SHARE_DIR . 'includes/rest.php';
 require_once DELTABREEN_SHARE_DIR . 'includes/members.php';
 require_once DELTABREEN_SHARE_DIR . 'includes/idcheck.php';
@@ -50,6 +51,9 @@ add_action( 'wp_ajax_nopriv_deltabreen_share_nonce', 'deltabreen_share_ajax_nonc
 add_action( 'rest_api_init', 'deltabreen_share_rest_routes' );
 add_action( 'wp_dashboard_setup', 'deltabreen_share_dashboard_setup' );
 add_action( 'deltabreen_share_refresh', 'deltabreen_share_refresh_job' );
+add_action( DELTABREEN_SHARE_PROBLEMS_JOB, 'deltabreen_share_problems_send' );
+add_action( 'admin_init', 'deltabreen_share_problems_schedule' );
+register_shutdown_function( 'deltabreen_share_note_fatal' );
 add_action( 'admin_enqueue_scripts', 'deltabreen_share_admin_scripts' );
 add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'deltabreen_share_action_links' );
 add_filter( 'wp_privacy_personal_data_exporters', 'deltabreen_share_privacy_exporters' );
