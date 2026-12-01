@@ -63,7 +63,7 @@ function deltabreen_share_admin_page() {
 				printf(
 					/* translators: %s: link to Share */
 					esc_html__( 'Sign in to %s. The free plan includes one file request.', 'deltabreen-file-requests' ),
-					'<a href="' . esc_url( $base . '/login' ) . '" target="_blank" rel="noopener">Share</a>'
+					'<a href="' . esc_url( $base . '/login?ref=wordpress-plugin' ) . '" target="_blank" rel="noopener">Share</a>'
 				);
 				?>
 			</li>
@@ -205,7 +205,7 @@ function deltabreen_share_connection_section( $base, $site ) {
 				printf(
 					/* translators: %s: a link that opens Share */
 					esc_html__( '%s. You need to be the workspace\'s owner or an admin.', 'deltabreen-file-requests' ),
-					'<a href="' . esc_url( $base . '/app/requests?connect=' . rawurlencode( $site ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Get a connection code in Share', 'deltabreen-file-requests' ) . '</a>'
+					'<a href="' . esc_url( $base . '/app/requests?connect=' . rawurlencode( $site ) . '&ref=wordpress-plugin' ) . '" target="_blank" rel="noopener">' . esc_html__( 'Get a connection code in Share', 'deltabreen-file-requests' ) . '</a>'
 				);
 				?>
 			</li>

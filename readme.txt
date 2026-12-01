@@ -4,7 +4,7 @@ Tags: file upload, encryption, secure upload, document upload, file request
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -139,6 +139,9 @@ The plugin is free. Share's free plan includes one file request; its paid plans 
 7. In Share: what each connected website may do, each turned on by you, with a daily limit.
 
 == Changelog ==
+
+= 1.1.1 =
+* The links to Share on Settings, Share say they came from the plugin (a `ref` word in the address), so Share can count how many accounts the plugin brings. Nothing about the site or its visitors is sent.
 
 = 1.1.0 =
 * A connected site tells Share, once an hour, of calls to Share that got no answer or a server error and of PHP errors in the plugin's own files, so Share's support can see what went wrong. Counts, files and lines only.

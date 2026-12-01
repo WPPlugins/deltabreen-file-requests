@@ -3,7 +3,7 @@
  * Plugin Name:       DeltaBreen File Requests
  * Plugin URI:        https://share.deltabreen.eu/docs/website
  * Description:       Put a Share file request on your site. Visitors send you files and answers encrypted in their browser, so this site never sees them.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            DeltaBreen Limited
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DELTABREEN_SHARE_VERSION', '1.1.0' );
+define( 'DELTABREEN_SHARE_VERSION', '1.1.1' );
 define( 'DELTABREEN_SHARE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DELTABREEN_SHARE_URL', plugin_dir_url( __FILE__ ) );
 
